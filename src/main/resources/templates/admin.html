@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REST API & AJAX | 24110008</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script defer th:src="@{/js/rest-app.js}"></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="nav-inner">
+        <div class="brand">REST / AJAX<small>WEBPR330479 · Spring Boot</small></div>
+        <div class="nav-right">Nguyễn Gia Bảo · 24110008</div>
+    </div>
+</header>
+<main class="container">
+    <div class="hero">
+        <div>
+            <div class="eyebrow">Mục 2 + Mục 4</div>
+            <h1>Category & Product Management</h1>
+            <p class="subtext">RESTful API · Swagger 3 · AJAX CRUD · Search & Pagination</p>
+        </div>
+        <div class="links"><a class="btn" href="/swagger-ui/index.html" target="_blank" rel="noreferrer">Swagger UI ↗</a><a class="btn" href="/v3/api-docs" target="_blank" rel="noreferrer">OpenAPI JSON ↗</a></div>
+    </div>
+    <section class="stats">
+        <div class="stat"><span>Danh mục</span><strong id="countCategories">—</strong></div>
+        <div class="stat"><span>Sản phẩm</span><strong id="countProducts">—</strong></div>
+        <div class="stat"><span>API / Công nghệ</span><strong class="tiny">REST · OpenAPI 3</strong></div>
+    </section>
+
+<section class="panel">
+    <div class="panel-top"><div><h2>Quản lý dữ liệu</h2><div class="subtext">CRUD với REST API, hiển thị trực tiếp bằng AJAX / Fetch</div></div>
+        <button class="btn primary" id="addButton">+ Thêm mới</button>
+    </div>
+    <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="categories">Danh mục</button>
+        <button class="tab" data-tab="products">Sản phẩm</button>
+    </div>
+    <div class="controls">
+        <input class="grow" id="searchInput" placeholder="Tìm kiếm theo tên..." autocomplete="off">
+        <select id="filterCategory" class="hidden" aria-label="Lọc danh mục"><option value="">Tất cả danh mục</option></select>
+        <select id="pageSize" aria-label="Số dòng"><option value="5">5 dòng</option><option value="10">10 dòng</option><option value="20">20 dòng</option></select>
+        <button class="btn" id="searchButton">Tìm kiếm</button>
+    </div>
+    <div class="table-scroll"><table>
+        <thead id="tableHead"></thead><tbody id="tableBody"><tr><td class="empty">Đang tải...</td></tr></tbody>
+    </table></div>
+    <div class="pager"><span id="recordInfo">—</span><div>
+        <button class="btn small" id="previousPage">Trước</button><span id="pageInfo">—</span>
+        <button class="btn small" id="nextPage">Sau</button>
+    </div></div>
+</section>
+
+    <footer class="foot">Nguyễn Gia Bảo · MSSV 24110008 · Khoa Công nghệ Thông tin</footer>
+</main>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+<dialog id="editDialog">
+    <form id="editForm">
+        <div class="dialog-header"><h2 id="dialogTitle">Thêm mới</h2></div>
+        <div class="dialog-body">
+            <div><label for="fieldName">Tên</label><input id="fieldName" name="name" required maxlength="150"></div>
+            <div id="categoryDescField"><label for="fieldDescription">Mô tả</label><textarea id="fieldDescription" name="description" rows="2" maxlength="500"></textarea></div>
+            <div class="hidden" id="productFields">
+                <div style="display:grid;gap:14px">
+                    <div><label for="fieldPrice">Giá (VNĐ)</label><input id="fieldPrice" name="price" type="number" min="0" step="0.01"></div>
+                    <div><label for="fieldQuantity">Số lượng</label><input id="fieldQuantity" name="quantity" type="number" min="0" step="1"></div>
+                    <div><label for="fieldCategory">Danh mục</label><select id="fieldCategory" name="categoryId"></select></div>
+                </div>
+            </div>
+            <div><label for="fieldFile">Ảnh PNG/JPG (không bắt buộc, tối đa 5 MB)</label><input id="fieldFile" type="file" accept="image/png,image/jpeg"></div>
+            <span class="hint">Dữ liệu được lưu vào database H2 riêng của project.</span>
+        </div>
+        <div class="dialog-footer">
+            <button class="btn" type="button" id="cancelDialog">Hủy</button>
+            <button class="btn primary" type="submit">Lưu thay đổi</button>
+        </div>
+    </form>
+</dialog>
+</body>
+</html>
